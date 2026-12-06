@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useLang } from '@/i18n/LanguageContext';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const { t } = useLang();
   
   return (
     <footer className="border-t border-border bg-secondary mt-12 py-8">
@@ -11,32 +13,35 @@ const Footer = () => {
           <div>
             <h3 className="font-bold text-lg mb-4">MoneyMindset</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Empowering financial literacy through insightful content and practical advice.
+              {t('footer.tagline')}
             </p>
           </div>
           
           <div>
-            <h4 className="font-medium mb-4">Categories</h4>
+            <h4 className="font-medium mb-4">{t('footer.categories')}</h4>
             <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-              <li><Link to="/category/personal-finance" className="hover:underline">Personal Finance</Link></li>
-              <li><Link to="/category/investing-wealth" className="hover:underline">Investing & Wealth</Link></li>
-              <li><Link to="/category/entrepreneurship-business" className="hover:underline">Entrepreneurship</Link></li>
-              <li><Link to="/category/financial-education-career" className="hover:underline">Career Planning</Link></li>
-              <li><Link to="/category/financial-concepts-news" className="hover:underline">Financial News</Link></li>
-              <li><Link to="/category/global-economics-trends" className="hover:underline">Global Economics</Link></li>
+              <li><Link to="/category/personal-finance" className="hover:underline">{t('nav.personal')}</Link></li>
+              <li><Link to="/category/investing-wealth" className="hover:underline">{t('nav.investing')}</Link></li>
+              <li><Link to="/category/entrepreneurship-business" className="hover:underline">{t('nav.entrepreneurship')}</Link></li>
+              <li><Link to="/category/financial-education-career" className="hover:underline">{t('nav.career')}</Link></li>
+              <li><Link to="/category/financial-concepts-news" className="hover:underline">{t('nav.news')}</Link></li>
+              <li><Link to="/category/global-economics-trends" className="hover:underline">{t('nav.global')}</Link></li>
+              <li><Link to="/learn" className="hover:underline font-medium">{t('nav.learningPaths')}</Link></li>
+              <li><Link to="/simulator" className="hover:underline font-medium">{t('nav.marketTimeMachine')}</Link></li>
+              <li><Link to="/challenge" className="hover:underline font-medium">{t('nav.dailyMoneyChallenge')}</Link></li>
             </ul>
           </div>
         </div>
         
         <div className="mt-8 pt-6 border-t border-border grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
           <div className="flex justify-start order-2 md:order-1">
-            <p className="text-sm text-muted-foreground">© {currentYear} MoneyMindset. All rights reserved.</p>
+            <p className="text-sm text-muted-foreground">{t('footer.rights', { year: currentYear })}</p>
           </div>
           <div className="flex justify-center order-1 md:order-2">
-            <p className="text-sm text-muted-foreground">Founded by Seri Kanj · Website created by Khaled Adib</p>
+            <p className="text-sm text-muted-foreground">{t('footer.credits')}</p>
           </div>
           <div className="flex justify-end order-3">
-            <div className="flex space-x-4">
+            <div className="flex gap-4">
               <a href="#" className="text-muted-foreground hover:text-foreground">
                 <span className="sr-only">Twitter</span>
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">

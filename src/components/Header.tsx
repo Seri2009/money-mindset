@@ -13,13 +13,15 @@ import {
 } from '@/components/ui/command';
 import { getRecentArticles } from '@/data/generated-articles';
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { useLang, LanguageToggle } from '@/i18n/LanguageContext';
 
 const Header = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
+  const { t, loc, locale } = useLang();
   const today = new Date();
-  const formattedDate = today.toLocaleDateString('en-US', {
+  const formattedDate = today.toLocaleDateString(locale, {
     weekday: 'long',
     day: 'numeric',
     month: 'short',
@@ -73,7 +75,7 @@ const Header = () => {
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="md:hidden">
-                <span className="sr-only">Menu</span>
+                <span className="sr-only">{t('nav.menu')}</span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
@@ -91,17 +93,21 @@ const Header = () => {
                 </svg>
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-[300px] sm:w-[400px]">
+            <SheetContent side={document.documentElement.dir === 'rtl' ? 'right' : 'left'} className="w-[300px] sm:w-[400px]">
               <div className="mb-8">
                 <h2 className="text-2xl font-bold tracking-tighter">MoneyMindset</h2>
               </div>
               <nav className="flex flex-col gap-4">
-                <Link to="/category/personal-finance" className="text-sm font-medium hover:text-primary/80">Personal Finance</Link>
-                <Link to="/category/investing-wealth" className="text-sm font-medium hover:text-primary/80">Investing & Wealth</Link>
-                <Link to="/category/entrepreneurship-business" className="text-sm font-medium hover:text-primary/80">Entrepreneurship</Link>
-                <Link to="/category/financial-education-career" className="text-sm font-medium hover:text-primary/80">Career Planning</Link>
-                <Link to="/category/financial-concepts-news" className="text-sm font-medium hover:text-primary/80">Financial News</Link>
-                <Link to="/category/global-economics-trends" className="text-sm font-medium hover:text-primary/80">Global Economics</Link>
+                <Link to="/category/personal-finance" className="text-sm font-medium hover:text-primary/80">{t('nav.personal')}</Link>
+                <Link to="/category/investing-wealth" className="text-sm font-medium hover:text-primary/80">{t('nav.investing')}</Link>
+                <Link to="/category/entrepreneurship-business" className="text-sm font-medium hover:text-primary/80">{t('nav.entrepreneurship')}</Link>
+                <Link to="/category/financial-education-career" className="text-sm font-medium hover:text-primary/80">{t('nav.career')}</Link>
+                <Link to="/category/financial-concepts-news" className="text-sm font-medium hover:text-primary/80">{t('nav.news')}</Link>
+                <Link to="/category/global-economics-trends" className="text-sm font-medium hover:text-primary/80">{t('nav.global')}</Link>
+                <div className="border-t pt-4 mt-2 text-xs font-medium text-muted-foreground">{t('nav.tools')}</div>
+                <Link to="/learn" className="text-sm font-bold hover:text-primary/80">{t('nav.learningPaths')}</Link>
+                <Link to="/simulator" className="text-sm font-bold hover:text-primary/80">{t('nav.marketTimeMachine')}</Link>
+                <Link to="/challenge" className="text-sm font-bold hover:text-primary/80">{t('nav.challenge')}</Link>
               </nav>
             </SheetContent>
           </Sheet>
@@ -115,10 +121,11 @@ const Header = () => {
         </Link>
         
         {/* Search button */}
-        <div>
+        <div className="flex items-center gap-2">
+          <LanguageToggle />
           <Button variant="ghost" size="icon" onClick={() => setSearchOpen(true)}>
             <Search className="h-5 w-5" />
-            <span className="sr-only">Search</span>
+            <span className="sr-only">{t('search.label')}</span>
           </Button>
         </div>
       </div>
@@ -134,30 +141,34 @@ const Header = () => {
       <nav className={`hidden md:flex container mx-auto px-4 justify-center transition-all duration-300 ${
         scrolled ? 'py-1' : 'py-2'
       }`}>
-        <ul className={`flex flex-nowrap transition-all duration-300 ${
+        <ul className={`flex flex-wrap justify-center items-center gap-y-2 transition-all duration-300 ${
           scrolled ? 'pb-1' : 'pb-3'
         }`}>
-          <li className="px-4"><Link to="/category/personal-finance" className="text-sm font-medium whitespace-nowrap hover:text-primary/80">Personal Finance</Link></li>
-          <li className="px-4"><Link to="/category/investing-wealth" className="text-sm font-medium whitespace-nowrap hover:text-primary/80">Investing & Wealth</Link></li>
-          <li className="px-4"><Link to="/category/entrepreneurship-business" className="text-sm font-medium whitespace-nowrap hover:text-primary/80">Entrepreneurship</Link></li>
-          <li className="px-4"><Link to="/category/financial-education-career" className="text-sm font-medium whitespace-nowrap hover:text-primary/80">Career Planning</Link></li>
-          <li className="px-4"><Link to="/category/financial-concepts-news" className="text-sm font-medium whitespace-nowrap hover:text-primary/80">Financial News</Link></li>
-          <li className="px-4"><Link to="/category/global-economics-trends" className="text-sm font-medium whitespace-nowrap hover:text-primary/80">Global Economics</Link></li>
+          <li className="px-4"><Link to="/category/personal-finance" className="text-sm font-medium whitespace-nowrap hover:text-primary/80">{t('nav.personal')}</Link></li>
+          <li className="px-4"><Link to="/category/investing-wealth" className="text-sm font-medium whitespace-nowrap hover:text-primary/80">{t('nav.investing')}</Link></li>
+          <li className="px-4"><Link to="/category/entrepreneurship-business" className="text-sm font-medium whitespace-nowrap hover:text-primary/80">{t('nav.entrepreneurship')}</Link></li>
+          <li className="px-4"><Link to="/category/financial-education-career" className="text-sm font-medium whitespace-nowrap hover:text-primary/80">{t('nav.career')}</Link></li>
+          <li className="px-4"><Link to="/category/financial-concepts-news" className="text-sm font-medium whitespace-nowrap hover:text-primary/80">{t('nav.news')}</Link></li>
+          <li className="px-4"><Link to="/category/global-economics-trends" className="text-sm font-medium whitespace-nowrap hover:text-primary/80">{t('nav.global')}</Link></li>
+          <li className="px-2 text-border select-none" aria-hidden="true">|</li>
+          <li className="px-4"><Link to="/learn" className="text-sm font-bold whitespace-nowrap hover:text-primary/80">{t('nav.learn')}</Link></li>
+          <li className="px-4"><Link to="/simulator" className="text-sm font-bold whitespace-nowrap hover:text-primary/80">{t('nav.timeMachine')}</Link></li>
+          <li className="px-4"><Link to="/challenge" className="text-sm font-bold whitespace-nowrap hover:text-primary/80">{t('nav.challenge')}</Link></li>
         </ul>
       </nav>
 
       {/* Search Dialog */}
       <CommandDialog open={searchOpen} onOpenChange={setSearchOpen}>
-        <CommandInput placeholder="Search articles..." />
+        <CommandInput placeholder={t('search.placeholder')} />
         <CommandList>
-          <CommandEmpty>No articles found.</CommandEmpty>
-          <CommandGroup heading="Articles">
+          <CommandEmpty>{t('search.empty')}</CommandEmpty>
+          <CommandGroup heading={t('search.heading')}>
             {articles.map((article) => (
               <CommandItem
                 key={article.id}
                 onSelect={() => handleSearch(article.slug)}
               >
-                {article.title}
+                {loc(article).title}
               </CommandItem>
             ))}
           </CommandGroup>

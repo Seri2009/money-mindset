@@ -7,12 +7,18 @@ import Index from "./pages/Index";
 import CategoryPage from "./pages/CategoryPage";
 import ArticlePage from "./pages/ArticlePage";
 import NotFound from "./pages/NotFound";
+import SimulatorPage from "./pages/SimulatorPage";
+import LearnPage from "./pages/LearnPage";
+import PathPage from "./pages/PathPage";
+import ChallengePage from "./pages/ChallengePage";
 import { LockCheck } from "./components/LockCheck";
+import { LanguageProvider } from "./i18n/LanguageContext";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
+    <LanguageProvider>
     <TooltipProvider>
       <Toaster />
       <Sonner />
@@ -22,11 +28,16 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/category/:categorySlug" element={<CategoryPage />} />
             <Route path="/article/:slug" element={<ArticlePage />} />
+            <Route path="/simulator" element={<SimulatorPage />} />
+            <Route path="/learn" element={<LearnPage />} />
+            <Route path="/learn/:pathId" element={<PathPage />} />
+            <Route path="/challenge" element={<ChallengePage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </HashRouter>
       </LockCheck>
     </TooltipProvider>
+    </LanguageProvider>
   </QueryClientProvider>
 );
 

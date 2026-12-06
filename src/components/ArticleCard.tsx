@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
-import { Article, getCategoryLabel, formatViews } from '@/types/article';
+import { Article, formatViews } from '@/types/article';
+import { useLang } from '@/i18n/LanguageContext';
 import { Eye } from 'lucide-react';
 
 interface ArticleCardProps {
@@ -9,8 +10,13 @@ interface ArticleCardProps {
   featured?: boolean;
 }
 
-const ArticleCard = ({ article, featured = false }: ArticleCardProps) => {
-  const formattedDate = new Date(article.publicationDate).toLocaleDateString('en-US', {
+const ArticleCard = ({ article: original, featured = false }: ArticleCardProps) => {
+  const { loc, cat, locale, lang, t } = useLang();
+  const article = loc(original);
+  const enBadge = lang === 'ar' && !article.translated
+    ? <span className="text-xs font-normal text-muted-foreground border rounded px-1.5 py-0.5 ms-2 align-middle">{t('home.englishOnly')}</span>
+    : null;
+  const formattedDate = new Date(article.publicationDate).toLocaleDateString(locale, {
     month: 'short',
     day: 'numeric',
     year: 'numeric'
@@ -32,15 +38,15 @@ const ArticleCard = ({ article, featured = false }: ArticleCardProps) => {
         <CardContent className="px-0 pt-4">
           <Link to={`/category/${article.category}`}>
             <span className="text-sm font-medium hover:underline">
-              {getCategoryLabel(article.category)}
+              {cat(article.category)}
             </span>
           </Link>
           <Link to={`/article/${article.slug}`}>
             <h2 className="text-2xl md:text-3xl font-bold mt-2 hover:text-primary/80">
-              {article.title}
+              <span dir={enBadge ? 'ltr' : undefined}>{article.title}</span>{enBadge}
             </h2>
           </Link>
-          <p className="text-muted-foreground mt-3">{article.excerpt}</p>
+          <p className="text-muted-foreground mt-3" dir={enBadge ? 'ltr' : undefined}>{article.excerpt}</p>
         </CardContent>
         <CardFooter className="px-0 text-sm text-muted-foreground flex items-center gap-3">
           {formattedDate}
@@ -70,15 +76,15 @@ const ArticleCard = ({ article, featured = false }: ArticleCardProps) => {
           <CardContent className="px-0 pt-4 md:pt-0">
             <Link to={`/category/${article.category}`}>
               <span className="text-sm font-medium hover:underline">
-                {getCategoryLabel(article.category)}
+                {cat(article.category)}
               </span>
             </Link>
             <Link to={`/article/${article.slug}`}>
               <h2 className="text-xl font-bold mt-2 hover:text-primary/80">
-                {article.title}
+                <span dir={enBadge ? 'ltr' : undefined}>{article.title}</span>{enBadge}
               </h2>
             </Link>
-            <p className="text-muted-foreground mt-2 text-sm line-clamp-2">{article.excerpt}</p>
+            <p className="text-muted-foreground mt-2 text-sm line-clamp-2" dir={enBadge ? 'ltr' : undefined}>{article.excerpt}</p>
           </CardContent>
           <CardFooter className="px-0 text-sm text-muted-foreground flex items-center gap-3">
             {formattedDate}

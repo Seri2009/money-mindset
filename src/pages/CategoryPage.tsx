@@ -4,12 +4,14 @@ import MainLayout from '@/components/MainLayout';
 import ArticleCard from '@/components/ArticleCard';
 import { Separator } from '@/components/ui/separator';
 import { getArticlesByCategory } from '@/data/generated-articles';
-import { Category, getCategoryLabel } from '@/types/article';
+import { Category } from '@/types/article';
+import { useLang } from '@/i18n/LanguageContext';
 
 const CategoryPage = () => {
   const { categorySlug } = useParams<{ categorySlug: Category }>();
   const articles = getArticlesByCategory(categorySlug);
-  const categoryName = getCategoryLabel(categorySlug);
+  const { t, cat } = useLang();
+  const categoryName = cat(categorySlug as Category);
   
   return (
     <MainLayout>
@@ -34,7 +36,7 @@ const CategoryPage = () => {
             </div>
           </div>
         ) : (
-          <p className="text-muted-foreground">No articles found in this category.</p>
+          <p className="text-muted-foreground">{t('cat.empty')}</p>
         )}
       </div>
     </MainLayout>

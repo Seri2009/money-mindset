@@ -90,3 +90,15 @@ body {
   overflow-x: hidden;
   max-width: 100vw;
 }
+
+/* Arabic edition: right-to-left layout with an Arabic typeface */
+html[lang="ar"] body {
+  font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+  line-height: 1.75;
+}
+html[lang="ar"] .article-content {
+  line-height: 1.9;
+}
+html[lang="ar"] .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
