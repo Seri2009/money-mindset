@@ -6,7 +6,7 @@ import { getArticleBySlug } from '@/data/generated-articles';
 import { useReadArticles } from '@/lib/progress';
 import { useLang } from '@/i18n/LanguageContext';
 import type { UiKey } from '@/i18n/ui';
-import { CheckCircle2, BookOpen, Award, Languages } from 'lucide-react';
+import { CheckCircle2, BookOpen, Award, Languages, GraduationCap } from 'lucide-react';
 
 const LearnPage = () => {
   const [read] = useReadArticles();
@@ -64,6 +64,15 @@ const LearnPage = () => {
             );
           })}
         </div>
+
+        <Link to="/teach" className="mt-10 flex items-center gap-4 bg-secondary rounded-md p-5 hover:shadow-md transition-shadow">
+          <GraduationCap className="h-8 w-8 shrink-0" />
+          <div className="flex-1">
+            <div className="font-bold">{t('teach.ctaTitle')}</div>
+            <p className="text-sm text-muted-foreground">{t('teach.ctaText')}</p>
+          </div>
+          <span className="text-sm font-medium whitespace-nowrap">{t('teach.open')} {fwd}</span>
+        </Link>
       </div>
     </MainLayout>
   );

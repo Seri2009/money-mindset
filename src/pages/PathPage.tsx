@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { getPath } from '@/data/learning-paths';
 import { getArticleBySlug } from '@/data/generated-articles';
 import { useReadArticles, useStoredState } from '@/lib/progress';
-import { CheckCircle2, Circle, Award, Printer, ArrowRight } from 'lucide-react';
+import { CheckCircle2, Circle, Award, Printer, ArrowRight, GraduationCap } from 'lucide-react';
 import { NotFound } from './NotFound';
 import { useLang } from '@/i18n/LanguageContext';
 
@@ -86,6 +86,10 @@ const PathPage = () => {
             <Link to={path.practice.to}><Button variant="outline">{t('pathPage.tryIt')} <ArrowRight className="h-4 w-4 ms-2 rtl:rotate-180" /></Button></Link>
           </div>
         )}
+
+        <Link to={`/teach/${path.id}`} className="print:hidden mb-10 flex items-center gap-2 text-sm font-medium hover:underline">
+          <GraduationCap className="h-4 w-4" /> {t('teach.ctaPath')} {lang === 'ar' ? '←' : '→'}
+        </Link>
 
         {complete && (
           <section>

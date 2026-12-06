@@ -11,6 +11,8 @@ import SimulatorPage from "./pages/SimulatorPage";
 import LearnPage from "./pages/LearnPage";
 import PathPage from "./pages/PathPage";
 import ChallengePage from "./pages/ChallengePage";
+import TeachPage from "./pages/TeachPage";
+import KitPage from "./pages/KitPage";
 import { LockCheck } from "./components/LockCheck";
 import { LanguageProvider } from "./i18n/LanguageContext";
 
@@ -32,6 +34,8 @@ const App = () => (
             <Route path="/learn" element={<LearnPage />} />
             <Route path="/learn/:pathId" element={<PathPage />} />
             <Route path="/challenge" element={<ChallengePage />} />
+            <Route path="/teach" element={<TeachPage />} />
+            <Route path="/teach/:pathId" element={<KitPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </HashRouter>

@@ -64,11 +64,11 @@ const Header = () => {
 
   return (
     <header 
-      className={`border-b border-border sticky top-0 bg-background z-50 transition-all duration-300 ${
+      className={`print:hidden border-b border-border sticky top-0 bg-background z-50 transition-all duration-300 ${
         scrolled ? 'bg-opacity-90 py-0' : 'bg-opacity-100'
       }`}
     >
-      <div className={`container mx-auto px-4 flex items-center justify-between ${
+      <div className={`relative container mx-auto px-4 flex items-center justify-between ${
         scrolled ? 'h-12' : 'h-16'
       } transition-all duration-300`}>
         <div className="flex items-center">
@@ -108,13 +108,14 @@ const Header = () => {
                 <Link to="/learn" className="text-sm font-bold hover:text-primary/80">{t('nav.learningPaths')}</Link>
                 <Link to="/simulator" className="text-sm font-bold hover:text-primary/80">{t('nav.marketTimeMachine')}</Link>
                 <Link to="/challenge" className="text-sm font-bold hover:text-primary/80">{t('nav.challenge')}</Link>
+                <Link to="/teach" className="text-sm font-bold hover:text-primary/80">{t('nav.teach')}</Link>
               </nav>
             </SheetContent>
           </Sheet>
         </div>
         
         {/* Logo */}
-        <Link to="/" className="flex items-center">
+        <Link to="/" className="md:absolute md:left-1/2 md:-translate-x-1/2 flex items-center">
           <h1 className={`font-bold tracking-tighter transition-all duration-300 ${
             scrolled ? 'text-xl' : 'text-2xl'
           }`}>MoneyMindset</h1>
@@ -122,6 +123,7 @@ const Header = () => {
         
         {/* Search button */}
         <div className="flex items-center gap-2">
+          <Link to="/teach" className="hidden md:inline text-sm font-medium whitespace-nowrap hover:text-primary/80 me-2">{t('nav.teach')}</Link>
           <LanguageToggle />
           <Button variant="ghost" size="icon" onClick={() => setSearchOpen(true)}>
             <Search className="h-5 w-5" />

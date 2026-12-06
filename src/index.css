@@ -102,3 +102,6 @@ html[lang="ar"] .article-content {
 html[lang="ar"] .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+/* Classroom Kit and certificates: comfortable print margins */
+@page { margin: 14mm; }
